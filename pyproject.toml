@@ -61,6 +61,7 @@ Changelog = "https://github.com/libranet/httpclient-logging/releases"
 dev = [
     "autoread-dotenv >= 1.0",
     "libranet-logging >= 1.0",
+    "toml-cli >= 0.7.0",
     ]
 docs = [
     "autoapi >= 2.0.1",
@@ -93,6 +94,7 @@ releasing = [
 ]
 security = [
     "bandit >= 0.0",
+    "zizmor >= 1.0",
     ]
 testing = [
     "freezegun>=1.5.1",
