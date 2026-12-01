@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- Add a trusted-publishing release workflow (`.github/workflows/releasing.yaml`): builds the sdist and wheel,
+  signs build provenance, publishes every push to `main` to TestPyPI, and publishes to PyPI via OIDC Trusted
+  Publishing when a GitHub Release is published. No PyPI token is stored anymore.
+
+- `just release` now also creates the GitHub Release (which triggers the PyPI publish) and bumps `main` to the
+  next dev-version afterwards; add `bump-stable-version` / `bump-dev-version` recipes. Fix the recipes reading
+  `tool.poetry.version` (a poetry-to-uv leftover) instead of `project.version`.
+
+- Add a `zizmor` workflow and `.just/zizmor.justfile` to lint the GitHub Actions workflows for security issues,
+  plus `zizmor` and `toml-cli` as dependencies.
+
+- Harden the linting and testing workflows: pass `matrix.python-version` through `env` instead of expanding it
+  inline in `run:` (template injection), and bump the pinned `just` to 1.58.0 and `uv` to 0.13.7.
+
 - Update `.pre-commit-config.yaml` with additional hooks.
 
 - Update GitHub Actions workflows with pinned versions.
