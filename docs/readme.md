@@ -10,7 +10,7 @@
 Install via pip:
 
 ```bash
-> bin/pip install httpclient-logging
+> pip install httpclient-logging
 ```
 
 Install via uv:
@@ -27,37 +27,42 @@ Install via poetry:
 
 ## Usage
 
-The only thing left to do for you is the create a `.env` in the root of your project.
+Nothing to import or call: once installed, the package configures itself at the start of every Python process.
+It sets `http.client.HTTPConnection.debuglevel` to `1` and replaces the `print`-calls in `http.client` with
+`logging.getLogger("http.client").debug(...)`.
+
+The request and response headers that `http.client` (and therefore `urllib`, `requests`, `urllib3`, ...) normally
+prints to stdout now go to the `http.client` logger at `DEBUG` level. Configure logging as usual to see them:
+
+```python
+import logging
+
+logging.basicConfig(level=logging.DEBUG)
+logging.getLogger("http.client").setLevel(logging.DEBUG)
+```
+
+To turn it off again in a running process, call `httpclient_logging.patch.undo()`.
 
 ## Registered sitecustomize-entrypoint
 
-The `httpclient_logging.entrypoint`-function is registered as a `sitecustomize`-entrypoint in our pyproject.toml\_:
-
-via uv:
-
-```toml
-    [project.entry-points."sitecustomize"]
-    httpclient_logging = "httpclient_logging.patch:configure"
-```
-
-via poetry:
+The `httpclient_logging.patch:configure`-function is registered as a `sitecustomize`-entrypoint in our
+`pyproject.toml`:
 
 ```toml
-    [tool.poetry.plugins]
-    [tool.poetry.plugins."sitecustomize"]
-    httpclient_logging = "httpclient_logging:entrypoint"
+[project.entry-points."sitecustomize"]
+httpclient_logging = "httpclient_logging.patch:configure"
 ```
 
 Sitecustomize and all its registered entrypoints will be executed at the start of *every* python-process.
-For more information, please see [sitecustomize-entrypoints](http://pypi.python.org/pypi/sitecustomize-entrypoints)
+For more information, please see [sitecustomize-entrypoints](https://pypi.org/project/sitecustomize-entrypoints/)
 
 ## Compatibility
 
 [![Python Version](https://img.shields.io/pypi/pyversions/httpclient-logging?:alt:PyPI-PythonVersion)](https://pypi.org/project/httpclient-logging/)
 [![PyPI - Implementation](https://img.shields.io/pypi/implementation/httpclient-logging?:alt:PyPI-Implementation)](https://pypi.org/project/httpclient-logging/)
 
-`httpclient-logging` works on Python 3.8+, including PyPy3. Tested until Python 3.14,
+`httpclient-logging` requires Python 3.8+ and is tested on CPython 3.9 to 3.14.
 
 ## Notable dependencies
 
-- [sitecustomize-entrypoints](http://pypi.python.org/pypi/sitecustomize-entrypoints)
+- [sitecustomize-entrypoints](https://pypi.org/project/sitecustomize-entrypoints/)
