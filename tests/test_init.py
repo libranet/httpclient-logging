@@ -16,4 +16,4 @@ def test_license():
     from httpclient_logging import __license__
 
     assert isinstance(__license__, str)
-    assert "Copyright" in __license__
+    assert __license__ == "MIT"
